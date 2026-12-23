@@ -3,20 +3,368 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dawnnote Legal</title>
+  <title>Dawnnote — A morning letter from last night’s you</title>
+  <meta name="description" content="Leave a voice note or write a letter before bed. Open it with your morning alarm in Dawnnote, a gentle way to wake up on iPhone." />
+  <meta name="theme-color" content="#fff8ed" />
+  <link rel="icon" href="dawnnote.png" />
+  <link rel="apple-touch-icon" href="dawnnote.png" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.55; max-width: 720px; margin: 0 auto; padding: 48px 20px; }
-    a { color: #0a7ea4; font-size: 1.1rem; }
-    li { margin: 0.75rem 0; }
+    :root {
+      --ink: #3d2e29;
+      --muted: #705951;
+      --rust: #ac4826;
+      --cream: #fff9f0;
+      --serif: ui-serif, Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--cream);
+      font: 100%/1.65 ui-rounded, "Avenir Next", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, blockquote { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -.04em; }
+    h1 { font-size: clamp(3.1rem, 6.25vw, 4.95rem); }
+    h1 em { display: block; color: var(--rust); }
+    h2 { font-size: clamp(2.25rem, 4.1vw, 3.5rem); text-wrap: balance; }
+    h3 { font-size: 1.75rem; letter-spacing: -.025em; }
+    a { color: inherit; text-underline-offset: .24em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--rust); }
+    :focus-visible { outline: 3px solid #635db1; outline-offset: 5px; }
+    img, svg { display: block; }
+    .wrap { width: min(88%, 69rem); margin-inline: auto; }
+    .label {
+      color: var(--rust);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .sky {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 74% 79%, #ffcc92, transparent 54%),
+                  linear-gradient(#fff9ef 5%, #ffefd9 65%, #ffdfbb);
+    }
+    .landscape { position: absolute; z-index: -1; inset: auto 0 -1px; width: 100%; height: 13rem; }
+    header, nav, .brand, .download, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header { padding-top: 1.65rem; }
+    nav { gap: clamp(1.4rem, 3.3vw, 3rem); font-size: .96rem; font-weight: 550; }
+    header a, .download, .brand { text-decoration: none; }
+    nav a, footer a { padding-block: .65rem; }
+    .brand { gap: .68rem; font: 600 1.65rem var(--serif); letter-spacing: -.045em; }
+    .brand img { border-radius: 25%; box-shadow: 0 3px 12px #b6653626; }
+    .intro {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      align-items: center;
+      padding-block: clamp(3rem, 5vw, 5rem) 6rem;
+    }
+    .intro-copy { padding-bottom: 1.5rem; }
+    .lead { color: var(--muted); max-width: 27rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); margin: 1.55rem 0 2rem; }
+    .download {
+      background: var(--ink);
+      color: #fff;
+      font-size: 1.04rem;
+      font-weight: 600;
+      gap: 1rem;
+      border-radius: 2rem;
+      width: fit-content;
+      padding: 1rem 1.6rem;
+      box-shadow: 0 8px 20px #8b4e3221;
+    }
+    .download:hover { background: #6c392a; color: #fff; }
+    .download svg { flex-shrink: 0; }
+    .compatibility { margin-top: .8rem; font-size: .9rem; color: var(--muted); }
+    .preview { position: relative; display: grid; place-items: center; }
+    .preview::before, .preview::after {
+      content: "";
+      position: absolute;
+      width: 107%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(#ffdc98, #fff3cb 85%);
+      box-shadow: 0 0 65px #fff7c4;
+      z-index: -1;
+    }
+    .preview::after { width: 119%; background: none; border: 1px solid #fff9e6ba; box-shadow: none; }
+    .phone {
+      width: clamp(13rem, 20vw, 16rem);
+      height: auto;
+      border: 6px solid #302624;
+      border-radius: 16% / 7.65%;
+      box-shadow: 0 0 0 2px #988072, 0 0 0 3px #edceac, 4px 22px 32px -8px #90553545;
+      transform: rotate(4deg);
+    }
+    .trail { position: absolute; width: 125%; pointer-events: none; }
+    #features { padding-block: 4rem 7rem; text-align: center; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: 3.5rem; }
+    .steps svg { width: 9.5rem; margin: 0 auto 1.5rem; }
+    .steps p { margin: .85rem auto 0; max-width: 21rem; color: var(--muted); font-size: 1.06rem; }
+    #story { background: radial-gradient(ellipse at 20% 90%, #57568a, transparent 67%), #32365f; color: #fff9f0; }
+    .story, #faq { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 10%; padding-block: 7rem; }
+    .story .label { color: #ffcca0; }
+    .story h2 ~ p { color: #f1eef9; font-size: 1.1rem; margin-top: 1.3rem; }
+    .stationery { position: relative; grid-area: 1 / 1; }
+    .stars { width: 114%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    blockquote {
+      width: 88%;
+      margin-inline: auto;
+      padding: 2.1rem 2.4rem;
+      background: #fff9ed;
+      color: var(--ink);
+      border-radius: .55rem;
+      transform: rotate(-5deg);
+      box-shadow: 0 18px 32px #15142e44;
+      font: italic clamp(1.38rem, 2.15vw, 1.85rem)/1.38 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .stamp { float: right; width: 4.7rem; margin: -.7rem -.8rem 0 0; }
+    blockquote p { margin-top: 1.2rem; }
+    blockquote p:first-of-type { color: var(--rust); margin: .5rem 0 1.6rem; }
+    #faq { grid-template-columns: 34% 1fr; gap: 8%; align-items: start; }
+    #faq p:not(.label) { color: var(--muted); font-size: 1.05rem; }
+    .contact { margin-top: 1.5rem; }
+    .contact a { color: var(--rust); overflow-wrap: anywhere; }
+    .contact a:hover { color: var(--ink); }
+    details { border-bottom: 1px solid #e3d6c9; }
+    details:first-child { border-top: 1px solid #e3d6c9; }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.3rem 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 1.13rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--rust); font: 1.6rem/1 system-ui, sans-serif; }
+    details[open] summary::after { content: "−"; }
+    summary:hover, details[open] summary { color: var(--rust); }
+    details p { padding: 0 1rem 1.25rem 0; }
+    footer { border-top: 1px solid #e3d6c9; padding: 2rem 0 3rem; gap: 1.5rem; font-size: .95rem; flex-wrap: wrap; }
+    footer .brand { margin-right: auto; font-size: 1.4rem; }
+    @media (max-width: 58rem) {
+      .intro { grid-template-columns: 55% 45%; }
+      .preview::before { width: 115%; }
+      .preview::after { width: 130%; }
+      .lead { max-width: 92%; }
+      .steps { gap: 1.4rem; }
+      .story { gap: 5%; }
+      blockquote { padding: 1.6rem; width: 95%; }
+      .stamp { width: 3.6rem; }
+    }
+    @media (max-width: 47rem) {
+      header { padding-top: 1rem; }
+      nav { gap: 1.25rem; font-size: .92rem; }
+      nav a:nth-child(2), nav a:last-child { display: none; }
+      .brand { font-size: 1.38rem; gap: .5rem; }
+      .brand img { width: 36px; height: 36px; }
+      .intro, .steps, .story, #faq { grid-template-columns: 1fr; gap: 3rem; }
+      .intro { text-align: center; padding: 3.3rem 0 3rem; }
+      .intro-copy { padding: 0; }
+      h1 { font-size: clamp(2.5rem, 10.7vw, 4.1rem); }
+      .lead { margin: 1.2rem auto 1.5rem; max-width: 26rem; }
+      .download { margin: auto; padding: .95rem 1.4rem; }
+      .preview { width: min(90%, 23rem); margin-inline: auto; }
+      .phone { width: 54%; }
+      .landscape { height: 8rem; }
+      #features, .story, #faq { padding-block: 4.5rem; }
+      .steps { margin-top: 2.75rem; }
+      .steps svg { margin-bottom: .9rem; }
+      .story, #faq { max-width: 31rem; }
+      .stationery { grid-area: auto; margin: .5rem auto 1rem; width: min(93%, 24rem); }
+      .stamp { width: 3.9rem; }
+      .contact { margin-top: .85rem; }
+      #faq { gap: 2rem; }
+      footer { justify-content: center; gap: .35rem 1.5rem; }
+      footer .brand { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 23rem) {
+      nav { gap: .7rem; font-size: .85rem; }
+      .brand { font-size: 1.23rem; }
+      .download { font-size: .97rem; padding-inline: 1rem; gap: .65rem; }
+      .stamp { width: 3rem; }
+    }
   </style>
 </head>
-<body>
-  <h1>Dawnnote</h1>
-  <p>Last night’s you wakes this morning’s you.</p>
-  <ul>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-    <li><a href="terms.html">Terms of Use</a></li>
-  </ul>
+<body id="top">
+  <main>
+    <div class="sky">
+      <header class="wrap">
+        <a class="brand" href="#top"><img src="dawnnote.png" width="44" height="44" alt="" />Dawnnote</a>
+        <nav aria-label="Main">
+          <a href="#features">How it works</a>
+          <a href="#story">Our story</a>
+          <a href="#faq">FAQ</a>
+          <a href="mailto:kyuncolaice@gmail.com">Contact</a>
+        </nav>
+      </header>
+      <section class="wrap intro" aria-labelledby="headline">
+        <div class="intro-copy">
+          <h1 id="headline">Leave a note for <em>tomorrow’s you.</em></h1>
+          <p class="lead">Dawnnote is a gentle iPhone alarm. Write a letter or record your voice tonight, then tap to open it when you wake up.</p>
+          <a class="download" href="https://apps.apple.com/us/app/id6831927410">
+            Download on the App Store
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 16 16 4M5 4h11v11"/>
+            </svg>
+          </a>
+          <p class="compatibility">Free to download · iOS 18 or later</p>
+        </div>
+        <div class="preview">
+          <svg class="trail" viewBox="0 0 590 420" fill="none" aria-hidden="true">
+            <path d="M23 306C175 305 91 193 58 250S120 358 196 245M402 185C499 216 568 135 540 94" stroke="#b96846" stroke-dasharray="5 8" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(492 52) rotate(-18)">
+              <rect width="77" height="51" rx="7" fill="#fffaf2" stroke="#e58551" stroke-width="2.5"/>
+              <path d="M3 48 30 25m44 23L47 25M3 3l32 25q4 3 8 0L74 3" stroke="#e58551" stroke-width="2.5"/>
+              <path d="M39 23c-7-9-20 0 0 13 19-13 6-22 0-13" fill="#df6545"/>
+            </g>
+            <path d="M80 54q2 20 17 21-15 1-17 21-2-20-17-21 15-1 17-21M505 299q2 21 17 22-15 1-17 22-2-21-17-22 15-1 17-22" fill="#fffaf0"/>
+            <path d="M104 34q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12M483 281q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11" fill="#dc8358"/>
+          </svg>
+          <img class="phone" src="morning.jpg" width="570" height="1240" alt="At 7:00, Dawn holds a letter on the alarm screen. Tap “Hear last night’s you” to open it." />
+        </div>
+      </section>
+      <svg class="landscape" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#f8bc91" opacity=".5" d="M0 58Q180 99 290 142C586 264 965 142 1170 121Q1300 108 1440 19V220H0Z"/>
+        <path fill="#ffebd6" d="M0 159Q199 89 460 138T930 181Q1210 170 1440 76V220H0Z"/>
+        <path fill="#fff9f0" d="M0 121C305 223 614 166 841 179S1169 135 1440 157V220H0Z"/>
+      </svg>
+    </div>
+
+    <section class="wrap" id="features" aria-labelledby="how">
+      <p class="label">How it works</p>
+      <h2 id="how">From bedtime to first light</h2>
+      <div class="steps">
+        <article>
+          <svg viewBox="0 0 152 108" aria-hidden="true">
+            <circle cx="76" cy="54" r="52" fill="#eae7fa"/>
+            <path d="M59 14a28 28 0 1 0 32 38Q50 56 59 14" fill="#ffcd71"/>
+            <path d="M86 13q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12M25 41q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9" fill="#807eb2"/>
+            <g transform="rotate(10 82 67)" stroke="#7778a8" stroke-width="2">
+              <rect x="50" y="41" width="67" height="51" rx="6" fill="#fffdfb"/>
+              <path d="M64 66v3m6-9v15m6-22v29m6-23v17m6-21v25m6-18v10m6-6v3" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <h3>Seal a letter</h3>
+          <p>Write a few lines or leave a voice note (15 seconds free, 60 with Pro). Pick one small first step, like opening the curtains.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 152 108" aria-hidden="true">
+            <circle cx="76" cy="54" r="52" fill="#ffead4"/>
+            <circle cx="76" cy="50" r="26" fill="#ffca6a"/>
+            <path d="M76 15V7m-17 13-4-7m-9 20-7-4m54-9 4-7m9 20 7-4" stroke="#eda34b" stroke-width="4" stroke-linecap="round"/>
+            <g stroke="#db8053" stroke-width="2" stroke-linejoin="round">
+              <path d="M39 57 74 34q2-1 4 0l35 23v28q0 6-6 6H45q-6 0-6-6Z" fill="#f6b78c"/>
+              <rect x="49" y="45" width="54" height="41" rx="3" fill="#fffdfa"/>
+              <path d="M39 57 76 76 113 57v28q0 6-6 6H45q-6 0-6-6ZM41 89 69 73m14 0 28 16" fill="#fff4e5"/>
+            </g>
+            <path d="M76 55c-6-8-17 1 0 11 17-10 6-19 0-11" fill="#e47b56"/>
+          </svg>
+          <h3>Open it at dawn</h3>
+          <p>Your alarm rings first. Tap to open your letter and hear your recording. If you wrote a note, you’ll read it on screen. It’s never read aloud.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 152 108" aria-hidden="true">
+            <circle cx="76" cy="54" r="52" fill="#e0efe2"/>
+            <path d="M96 75q-5-37 28-44 2 31-28 44M99 78q19-24 35-12-10 18-35 12" fill="#8db59d"/>
+            <g transform="rotate(-10 69 56)" stroke="#608971" stroke-width="2">
+              <rect x="40" y="23" width="60" height="72" rx="7" fill="#bcdcc7"/>
+              <rect x="40" y="20" width="60" height="69" rx="7" fill="#fffdf8"/>
+              <path d="M51 21v67M62 69h25m-25 7h15" stroke-linecap="round"/>
+              <path d="M75 60q-30-18-13-24 8-3 13 6 6-9 13-6 15 6-13 24" stroke="none" fill="#f2a17e"/>
+            </g>
+            <path d="M111 5q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11" fill="#70a386"/>
+          </svg>
+          <h3>Ease into the day</h3>
+          <p>Try the optional wake-up ritual: sit up, breathe and rate your energy. Revisit past letters and see how you’ve been feeling in Journal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" aria-labelledby="why">
+      <div class="wrap story">
+        <div>
+          <p class="label">Our story</p>
+          <h2 id="why">Why a letter?</h2>
+          <p>At night, it’s easy to remember why you set the alarm. There’s a quiet walk you’ve been looking forward to, or time for coffee before the house wakes up.</p>
+          <p>At seven in the morning, all you hear is a sound.</p>
+          <p>We built Dawnnote to carry that little bit of last night into the morning. Dawn, the cloud with the envelope, holds on to your words until you’re ready to open them.</p>
+        </div>
+        <div class="stationery">
+          <svg class="stars" viewBox="0 0 500 360" fill="#ffdd9c" aria-hidden="true">
+            <path d="M40 17q1 19 16 20-15 1-16 20-1-19-16-20 15-1 16-20M461 256q1 19 16 20-15 1-16 20-1-19-16-20 15-1 16-20M141 314q1 11 9 12-8 1-9 12-1-11-9-12 8-1 9-12"/>
+            <circle cx="88" cy="23" r="3"/><circle cx="446" cy="321" r="3"/><circle cx="22" cy="123" r="3"/>
+          </svg>
+          <blockquote>
+            <svg class="stamp" viewBox="0 0 80 72" aria-hidden="true">
+              <rect x="19" y="3" width="57" height="65" rx="2" fill="#ffdab2" stroke="#eb9f72" stroke-width="3" stroke-dasharray="3 3"/>
+              <image href="dawnnote.png" x="24" y="12" width="47" height="47"/>
+              <path d="M2 47q8-5 16 0t16 0t16 0M2 53q8-5 16 0t16 0t16 0M2 59q8-5 16 0t16 0t16 0" fill="none" stroke="#a55739" stroke-width="1.5"/>
+            </svg>
+            <p>Dear me,</p>
+            <p>I left your favorite mug by the kettle. Take your coffee outside today. The jasmine is finally blooming.</p>
+            <p>Love, last night’s you</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="help">
+      <div>
+        <p class="label">FAQ &amp; support</p>
+        <h2 id="help">A little help</h2>
+        <p class="contact">Still have a question? Email us at <a href="mailto:kyuncolaice@gmail.com">kyuncolaice@gmail.com</a>.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Which permissions do I need?</summary>
+          <p>On iOS 26.1 or later, allow Alarms when prompted so Dawnnote can use the system alarm. On earlier versions, or without alarm access, Dawnnote uses local notifications. Allow notifications and sounds in Settings → Notifications → Dawnnote.</p>
+          <p>The microphone is only needed to record a voice note. You can write a letter without it.</p>
+        </details>
+        <details>
+          <summary>Why didn’t my alarm make a sound?</summary>
+          <p>Check that the alarm is on, the repeat days are correct and you’ve chosen a ringtone. Check the alert volume in Settings → Sounds &amp; Haptics. If you’re using notifications, Silent Mode or a Focus can silence them.</p>
+          <p>After changing permissions, reopen Dawnnote and test an alarm a few minutes ahead with your phone locked. For important mornings, set a backup alarm too.</p>
+        </details>
+        <details>
+          <summary>Why can’t I hear my letter?</summary>
+          <p>The alarm sound and the letter are separate. Tap to open the letter in Dawnnote to hear a voice recording. Turn up the media volume and check whether audio is going to headphones. A text-only letter is for reading, with no spoken playback.</p>
+        </details>
+        <details>
+          <summary>Why can’t I record a voice note?</summary>
+          <p>Tap the microphone in the Tonight tab. If you previously denied access, open Settings → Privacy &amp; Security → Microphone, enable Dawnnote and try recording again.</p>
+        </details>
+        <details>
+          <summary>Can I skip the wake-up ritual?</summary>
+          <p>Yes. Edit your alarm and turn off the wake-up ritual. You can still open your letter. If you leave the ritual on, your iPhone’s motion sensors help detect when you sit up. If that doesn’t work, a manual confirmation appears after a few seconds.</p>
+        </details>
+        <details>
+          <summary>Where are my letters stored?</summary>
+          <p>Voice recordings stay on the iPhone where you made them. They don’t sync to iCloud, and deleting the app removes them. Written notes can sync through your personal iCloud if you sign in and enable sync. You don’t need an account to set an alarm.</p>
+          <p>Read our <a href="privacy.html">Privacy Policy</a> for details.</p>
+        </details>
+        <details>
+          <summary>What’s included for free?</summary>
+          <p>Alarms, written letters and voice notes up to 15 seconds are free. An optional Dawnnote Pro subscription extends recordings to 60 seconds, unlocks more ringtones and removes ads. You can restore purchases in Dawnnote’s settings.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="dawnnote.png" alt="" width="36" height="36" />Dawnnote</a>
+    <a href="https://apps.apple.com/us/app/id6831927410">App Store</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </footer>
 </body>
 </html>
